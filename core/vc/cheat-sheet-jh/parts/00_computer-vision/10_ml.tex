@@ -1,2 +1,44 @@
 \shortdefinition[Linear Regression] Given model $f(\vec{x}, \vec{w}) = \vec{w}^\top \vec{x}$.
-Then error is $E(\vec{w}) = \sum_{i = 1}^{N} (f(\vec{x}_i, \vec{w}) - y_i)^2 = ||\mat{X} \vec{w} - \vec{y}||_2^2$ with $\vec{X}$ the dataset
+Then error is $E(\vec{w}) = \sum_{i = 1}^{N} (f(\vec{x}_i, \vec{w}) - y_i)^2 = ||\mat{X} \vec{w} - \vec{y}||_2^2$ with $\vec{X}$ the dataset.
+
+\shortdefinition[Gradient of Err.] $\nabla_{\vec{w}} E(\vec{w}) = 2 \mat{X}^\top \mat{X}\vec{w} - 2\mat{X}^\top \vec{y}$.
+Since $E(\vec{w})$ quadratic \& convex in $\vec{w}$, minimizer in closed form:\\
+$\nabla_{\vec{w}} E(\vec{w}) = 0$, $\Rightarrow \vec{w} = (\mat{X}^\top \mat{X})^{-1} \mat{X}^\top \vec{y}$.
+Can solve normal eq, one-step learning algo, not Gradient Descent, coeffs analytical.
+
+\shortdefinition[Polynomial Curve Fitting] Polynomial order $M$: $f(x, \vec{w}) = \sum_{j = 0}^{M} w_j x^j = \vec{w}^\top \vec{x}$ with features $x = (1, x^1, x^2, \ldots, x^M)^\top$.
+Can estimate $\vec{w}$ from dataset $\mat{X}$ by defining error function
+\[
+    E(\vec{w}) = \sum_{i = 1}^{N} (f(x_i, \vec{w} - y_i)^2 = \sum_{i = 1}^{N} \left( \sum_{j = 0}^{M} w_j x_i^j - y_i \right)^2
+\]
+then optimize wrt. params $\vec{w}$. Err. quadratic in $\vec{w}$, but not in $x$. Also: $E(\vec{w}) = ||\mat{X} \vec{w} - \vec{y}||_2^2$, $\mat{X}$ feature matrix
+
+\shortremark[Fitting] Over/Underfitting by hyperparameter tuning, split dataset: 20\% test, 20\% validation, 60\% training. If small dataset, $k$-fold cross validation.
+
+\shortdefinition[Ridge Regression] Model: as above. Error function:
+\[
+    E(\vec{w}) = \sum_{i = 1}^{N} (f(x_i, \vec{w}) - y_i)^2 + \color{red}\lambda \sum_{j = 0}^{M} w^2 = ||\mat{X} \vec{w} - \vec{y}||_2^2 + \lambda ||\vec{w}||_2^2
+\]
+Idea: discourage large params via regularization term w/ strength $\lambda$.
+\bi{Gradient}: $\nabla_{\vec{w}} E(\vec{w}) = 2\mat{X}^\top \mat{X} \vec{w} - 2\mat{X}^\top \vec{y} \color{red} + 2 \lambda \vec{w}$.\\
+\bi{Closed form sol}: $\vec{w} = (\mat{X}^\top \mat{X} {\color{red} + \lambda \mat{I}})^{-1} \mat{X}^\top \vec{y}$
+
+
+\subsubsection{Maximum Likelihood Estimation}
+Let $\cX = \{ (\vec{x}_i, y_i) \}^N_{i = 1}$ be dataset w/ samples drawn i.i.d from $p_{data}$ and let model $p_{model}(y | \vec{x}, \vec{w})$ be parametric family of PDF.
+
+\shortdefinition[cond. MLE] for $\vec{w}$ given by (log likelihood):
+\begin{align*}
+    \hat{\vec{w}} & = \argmax{\vec{w}} \ p_{model} (y | \mat{\cX}, \vec{w}) \overset{\text{iid}}{=} \argmax{\vec{w}} \prod_{i = 1}^N p_{model}(y_i | \vec{x}_i, \vec{w}) \\
+                  & = \argmax{\vec{w}} \sum_{i = 1}^{N} \log p_{model} (y_i | \vec{x}_i, \vec{w})
+\end{align*}
+
+\shortexample[MLE] $p_{model}(y | \vec{x}, \vec{w}) = \cN(y | \vec{w}^\top \vec{x}, \sigma)$, then: \\
+$\hat{\vec{w}}_{ML} = \ldots = \argmin{\vec{w}} ||\mat{X} \vec{w} - \vec{y}||_2^2$ (i.e. if Gauss, then LSQ)
+
+
+\subsubsection{Classification}
+Basic model: $\argmin{f \in \cF} \sum_{i = 1}^{N} \cL(f(\vec{x}^{(i)}), \vec{y}^{(i)})$, $\vec{x}$ input data, $\vec{y}$ labels
+
+
+\subsubsection{Neural Networks}
