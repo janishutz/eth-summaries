@@ -38,7 +38,39 @@ $\hat{\vec{w}}_{ML} = \ldots = \argmin{\vec{w}} ||\mat{X} \vec{w} - \vec{y}||_2^
 
 
 \subsubsection{Classification}
-Basic model: $\argmin{f \in \cF} \sum_{i = 1}^{N} \cL(f(\vec{x}^{(i)}), \vec{y}^{(i)})$, $\vec{x}$ input data, $\vec{y}$ labels
+\shortdefinition[With MLE] Model for MLE above:\\
+$p_{model}(y | \vec{x}, \vec{w}) = \hat{y}^y (1 - \hat{y})^{(1 - \hat{y})}$, with $\hat{y} = f_{\vec{w}}(\vec{x})$.\\
+Choose $f_{\vec{w}}(\vec{x}) = \sigma(\vec{w}^\top \vec{x})$, with $\sigma(x) = \frac{1}{1 + e^{-x}}$ the \hl{sigmoid} function
+
+\shortdefinition[Logistic Regression] $\vec{x}$ input data, $\vec{y}$ labels.\\
+$\argmin{f \in \cF} \sum_{i = 1}^{N} \cL(f(\vec{x}^{(i)}), \vec{y}^{(i)})$ with binary cross entropy loss\\
+$\cL(\hat{y}_i, y_i) = -y_i \log(\hat{y}_i - (1 - y_i) \log(1 - \hat{y}_i)$
+
+\shortremark[Categorical Dist] $p(y = c) = \mu_c$ the probability for class $c$.
+Alternatively: $p(\vec{y}) = \prod_{c = 1}^C \mu_c^{y_c}$, with $\vec{y} = (0, \ldots, 0, 1, 0 \ldots, 0)^\top$ a ``one-hot'' vector with $y_c \in \{ 0, 1 \}$
+(all zeroes except for true class).
+
+\shortremark $p_{model}(\vec{y} | \vec{x}, \vec{w}) = \prod_{c = 1}^C f_{\vec{w}}^{(c)} (\vec{x})^{y_c}$, then
+\[
+    \hat{\vec{w}}_{ML} = \argmin{\vec{w}} \sum_{i = 1}^{N} \sum_{c = 1}^{C} - y_{i, c} \log(f_{\vec{w}}^{(c)}(\vec{x}_i))
+\]
+
+\shortdefinition[Softmax] ensures that $f_{\vec{w}}^{(c)}(\vec{x}) \in [0, 1]$
+and $\sum_{c = 1}^{C} f_{\vec{w}}^{(c)}(\vec{x}) = 1$.
+\[
+    \text{softmax}(\vec{x}) = \left( \frac{\exp(x_1)}{\sum_{k = 1}^{C} \exp(x_k)}, \ldots, \frac{\exp(x_C)}{\sum_{k = 1}^{C} \exp(x_k)} \right)
+\]
+For $\vec{s}$ denoting network output after last affine layer (= scores),
+then $f_{\vec{w}}^{(c)} = \frac{\exp(s_c)}{\sum_{k = 1}^{C} \exp(s_k)} \Rightarrow \log(f_{\vec{w}}(\vec{x})) = s_c - \log \sum_{k = 1}^{C} \exp(s_k)$.
+I.e. the loss strongly penalizes most active incorrect prediction.
+This is \bi{generalization of sigmoid}
 
 
 \subsubsection{Neural Networks}
+Are Directed Graph, nodes neurons (store inputs, activations, hidden representations, outputs; single neuron stores scalar).
+Edges store weights. Neuron sends pulse out when incoming pulses exceed threshold.
+
+\shortremark[Comps] output $g(z)$ with $z_j = \sum_{i} w_{ij} x_i + b_j$ ($w_{ij}$ weight, $b_j$ bias) and $g(z) = 1$ if $z > 0$ else $0$
+Params of model thus $\theta = \{ \mat{W}, \vec{b} \}$.
+
+For non-linearity, can use $g(z)$ is sigmoid (uncommon), or Rectified Linear Unit (ReLU), which is common: $g(z) = \max(0, z)$
