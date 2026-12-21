@@ -1,0 +1,43 @@
+\shortdefinition[Harris Detector Formulation] Via Squared Differences (SSD), $E(u, v) = \sum_{(x, y) \in W} \left( I(x + u, y + v) - I(x, y) \right)^2$,
+with $I(x + u, y + v) = I(x, y) + \frac{\partial I}{\partial x} u + \frac{\partial I}{\partial y} v \ \color{gray} (+ \text{ higher order terms})$.
+Grayed out part only needed if motion large, this gives:
+\[
+    E(u, v) = \sum_{(x, y) \in W}
+    \begin{bmatrix}
+        u & v
+    \end{bmatrix}
+    \begin{bmatrix}
+        I_x^2   & I_x I_y \\
+        I_y I_x & I_y^2
+    \end{bmatrix}
+    \begin{bmatrix}
+        u \\ v
+    \end{bmatrix}
+\]
+Good error surface: high rate of change in all dirs (is corner), called parabloid:
+$f(x, y) = x^2 + y^2$, or $f(x, y) = \begin{bmatrix}
+        x & y
+    \end{bmatrix}
+    \mat{I_2} \begin{bmatrix}
+        x \\y
+    \end{bmatrix}$
+
+Or approximated: $E(u, v) \approx \begin{bmatrix}
+        u & v
+    \end{bmatrix}
+    \mat{M}
+    \begin{bmatrix}
+        u \\v
+    \end{bmatrix}$\\
+with $\mat{M} = \begin{bmatrix}
+        \sum I_x I_x & \sum I_x I_y \\
+        \sum I_x I_y & \sum I_y I_y
+    \end{bmatrix}$, where $I_x$ is the gradient with respect to $x$
+
+Also need ``Cornerness'' funtion $R = \det(M) - \kappa \cdot \text{trace}(M)^2$, then use non-maximum supression.
+
+To use this for feature matching, we can use naïve exhaustive search (which is inefficient, because we try every scale and compare it).
+For automatic scale selection, compute some signature function and select the max for each image.
+For 2D blob detection, use LoG, $\nabla^2 g = \frac{\partial^2 g}{\partial x^2} + \frac{\partial^2 g}{\partial y^2}$ (Mexican hat operator (because it looks like one when plotted))
+
+\shortremark[SIFT] For descriptors, divide patch into 4x4 grid, gives 128D desc.
