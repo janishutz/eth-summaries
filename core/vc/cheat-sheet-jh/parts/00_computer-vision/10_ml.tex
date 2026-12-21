@@ -64,13 +64,3 @@ For $\vec{s}$ denoting network output after last affine layer (= scores),
 then $f_{\vec{w}}^{(c)} = \frac{\exp(s_c)}{\sum_{k = 1}^{C} \exp(s_k)} \Rightarrow \log(f_{\vec{w}}(\vec{x})) = s_c - \log \sum_{k = 1}^{C} \exp(s_k)$.
 I.e. the loss strongly penalizes most active incorrect prediction.
 This is \bi{generalization of sigmoid}
-
-
-\subsubsection{Neural Networks}
-Are Directed Graph, nodes neurons (store inputs, activations, hidden representations, outputs; single neuron stores scalar).
-Edges store weights. Neuron sends pulse out when incoming pulses exceed threshold.
-
-\shortremark[Comps] output $g(z)$ with $z_j = \sum_{i} w_{ij} x_i + b_j$ ($w_{ij}$ weight, $b_j$ bias) and $g(z) = 1$ if $z > 0$ else $0$
-Params of model thus $\theta = \{ \mat{W}, \vec{b} \}$.
-
-For non-linearity, can use $g(z)$ is sigmoid (uncommon), or Rectified Linear Unit (ReLU), which is common: $g(z) = \max(0, z)$

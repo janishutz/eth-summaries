@@ -1,0 +1,25 @@
+\subsubsection{Neural Networks}
+Are Directed Graph, nodes neurons (store inputs, activations, hidden representations, outputs; single neuron stores scalar).
+Edges store weights. Neuron sends pulse out when incoming pulses exceed threshold.
+
+\shortremark[Comps] output $g(z)$ with $z_j = \sum_{i} w_{ij} x_i + b_j$ ($w_{ij}$ weight, $b_j$ bias) and $g(z) = 1$ if $z > 0$ else $0$
+Params of model thus $\theta = \{ \mat{W}, \vec{b} \}$.
+
+For non-linearity, can use $g(z)$ is sigmoid (uncommon), or Rectified Linear Unit (ReLU), which is common: $g(z) = \max(0, z)$
+
+
+\subsubsection{Backpropagation}
+In DL, typically DAG, nodes differentiable.
+First a forward pass: $\vec{x}_{\texttt{out}} = f(\vec{x}_{\texttt{in}}, \theta_n)$, this all stacked for multiple layers,
+then do backpropagation to update the weights of each layer.
+Idea is that
+$\frac{\partial \mat{J}}{\partial \theta_1}
+    = \fbox{$\frac{\partial \mat{J}}{\partial \vec{x}_L} \frac{\partial \vec{x}_L}{\partial \vec{x}_{L - 1}} \dots \frac{\partial \vec{x}_3}{\partial \vec{x}_2}$}
+    \frac{\partial \vec{x}_2}{\partial \vec{x}_1} \frac{\partial \vec{x}_1}{\partial \theta_1}$
+shares what is in the box with\\
+$\frac{\partial \mat{J}}{\partial \theta_2}
+    = \fbox{$\frac{\partial \mat{J}}{\partial \vec{x}_L} \frac{\partial \vec{x}_L}{\partial \vec{x}_{L - 1}} \dots \frac{\partial \vec{x}_3}{\partial \vec{x}_2}$}
+    \frac{\partial \vec{x}_2}{\partial \theta_2}$
+so we only ever need to compute each partial derivative only once.
+For a \bi{generic} layer (without constraints of DL), we have $\frac{\partial \mat{J}}{\partial \theta} = \vec{g}_{\texttt{out}} \cdot \mat{L}^\theta$ with
+$\vec{g}_{\texttt{out}} = \frac{\partial \mat{J}}{\partial \vec{x}_{\texttt{out}}}$ and $\mat{L}^\theta = \frac{\partial \vec{x}_{\texttt{out}}}{\partial \theta}$
