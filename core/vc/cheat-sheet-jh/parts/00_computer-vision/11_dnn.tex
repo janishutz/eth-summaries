@@ -21,5 +21,48 @@ $\frac{\partial \mat{J}}{\partial \theta_2}
     = \fbox{$\frac{\partial \mat{J}}{\partial \vec{x}_L} \frac{\partial \vec{x}_L}{\partial \vec{x}_{L - 1}} \dots \frac{\partial \vec{x}_3}{\partial \vec{x}_2}$}
     \frac{\partial \vec{x}_2}{\partial \theta_2}$
 so we only ever need to compute each partial derivative only once.
+
 For a \bi{generic} layer (without constraints of DL), we have $\frac{\partial \mat{J}}{\partial \theta} = \vec{g}_{\texttt{out}} \cdot \mat{L}^\theta$ with
-$\vec{g}_{\texttt{out}} = \frac{\partial \mat{J}}{\partial \vec{x}_{\texttt{out}}}$ and $\mat{L}^\theta = \frac{\partial \vec{x}_{\texttt{out}}}{\partial \theta}$
+$\vec{g}_{\texttt{out}} = \frac{\partial \mat{J}}{\partial \vec{x}_{\texttt{out}}}$ and $\mat{L}^\theta = \frac{\partial \vec{x}_{\texttt{out}}}{\partial \theta}$.
+
+We have $\mat{L} = f'(\vec{x}_{\texttt{in}}, \theta)$ and $\vec{g}_{\texttt{in}} = \vec{g}_{\texttt{out}} \mat{L}^{\vec{x}}$ with
+$\mat{L}^{\vec{x}} = \frac{\partial \vec{x}_{\texttt{out}}}{\partial \vec{x}_{\texttt{in}}}$,
+where $\mat{L}$ is the gradient of layer outputs w.r.t. layer inputs and $\vec{g}$ is gradient of cost w.r.t. activations.
+
+\shortremark[Linear Layer] forward: $\vec{x}_{\texttt{out}} = \mat{W} \vec{x}_{\texttt{in}}$ for $\mat{W}$ a weight matrix.
+Backpropagation: $\vec{g}_{\texttt{in}} = \vec{g}_{\texttt{out}} \cdot \frac{\partial f(\vec{x}_{\texttt{in}}, \mat{W})}{\partial \vec{x}_{\texttt{in}}}
+    = \vec{g}_{\texttt{out}} \cdot \frac{\partial \vec{x}_{\texttt{out}}}{\partial \vec{x}_{\texttt{in}}} = \vec{g}_{\texttt{out}} \cdot \mat{L}^{\vec{x}}$.
+
+We can deduce that $\vec{g}_{\texttt{in}} = \vec{g}_{\texttt{out}} \cdot \mat{W}$ and that\\
+$\frac{\partial J}{\partial \mat{W}} = \vec{x}_{\texttt{in}} \cdot \frac{\partial J}{\partial \vec{x}_{\texttt{out}}} = \vec{x}_{\texttt{in}} \cdot \vec{g}_{\vec{out}}$.
+Thus we can update the weights:
+\[
+    \mat{W}^{k + 1} \gets \mat{W}^k - \eta \left( \frac{\partial J}{\partial \mat{W}} \right)^\top
+\]
+
+
+\subsubsection{Convolutional Neural Networks}
+In a convolution layer, we compute $\vec{z} = \vec{w} \star \vec{x} + b$ for $\vec{z}$ the output and $\vec{x}$ the input, with $\star$ the convolution operator.
+A (fully connected) linear layer is given by $\vec{x}_{\texttt{out}} = \mat{W} \vec{x}_{\texttt{in}} + \vec{b}$, whereas a convolutional layer is given by:
+$\vec{x}_{\texttt{out}} = \vec{w} \star \vec{x}_{\texttt{in}} + b$.
+
+\shortdefinition[Toeplitz Matrix] Matrix with diag entries the same value. Useful to describe convolutions, because they can be applied to arbitrarily-sized inputs.
+
+The most important uses, observations:
+Equivariant with translation\\
+($f(\texttt{translate}(x)) = \texttt{translate}(f(x))$);
+Patch processing;
+Image filtering;
+Parameter sharing;
+A way to process variable-sized images
+
+
+\shortdefinition[Multi-Channel inputs] $\vec{x}_{\texttt{out}} = \sum_{c} \vec{w}[c, :] \star \vec{x}_{\texttt{in}}[c, :] + b[c]$,
+for e.g. $\vec{x}_{\texttt{in}} \in \R^{3 \times N}$, and $\vec{x}_{\texttt{out}} \in \R^{1 \times N}$
+
+\shortdefinition[Multi-Channel outputs] We have $C$ equations for $C$ filters (a filter bank) $\vec{x}_{\texttt{out}}[i, :] = \vec{w}[i, :] \star \vec{x}_{\texttt{in}} + b[i]$,
+for $\vec{x}_{\texttt{in}} \in \R^{1 \times N}$ and e.g. $\vec{x}_{\texttt{out}} \in \R^{2 \times N}$
+
+\shortdefinition[Pooling] \bi{Max} $y_j = \max_{j \in \cN(j)} h_j$ for $h$ the inputs and $y$ the outputs; \bi{Mean}: $y_j = \frac{1}{|\cN|} \sum_{j \in \cN(j)} h_j$.
+
+Why pooling? Across spatial locations: stability w.r.t. small translations
