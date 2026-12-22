@@ -1,0 +1,15 @@
+Consists of the following elements (frame = space here):
+\begin{enumerate}
+    \item Modeling Transform (object to world frame)
+    \item Viewing transform (world to camera frame)
+    \item Primitive Processing (output prim. from transformed vertices)
+    \item 3D Clipping (remove parts of obj outside frustum)
+    \item Projection to Screen Space (3D to 2D screen space)
+    \item Scan conversion (Discretize continuous primitives via interpolating attributes at all covered samples)
+    \item Lighting, Shading, Texturing (compute colour)
+    \item Occlusion Handling (colour buffer via Z-buffer (depth))
+\end{enumerate}
+Why clipping? Reduces unnecessary computations and avoids numerical instabilities.
+
+This differs from the ``programmer's view'', which is CPU, Vertex Processing, Rasterization, Fragment Processing, Display.
+Modern GPUs can do $>$ 1b vertices and 50b fragments per sec.
