@@ -1,0 +1,36 @@
+\shortdefinition[Linear Map] $\mat{A}(\alpha \vec{x} + \beta \vec{y}) = \alpha \mat{A}\vec{x} + \beta \mat{A}\vec{y}$
+
+\shortdefinition[2D transforms] \bi{Translation}: $\vec{p}' = \vec{p} + \vec{t}$;
+\bi{Scaling}: $\vec{p}' = \mat{S} \vec{p}$, $\mat{S}$ matrix w/ scaling factors $s_x$ and $s_y$ on diags.
+\bi{Rotation}:\\
+$\mat{R} = \begin{bmatrix}
+        \cos(\theta) & -\sin(\theta) \\
+        \sin(\theta) & \cos(\theta)
+    \end{bmatrix}$, in $\vec{p}' = \mat{R} \vec{p}$;
+\bi{Shear}: $\mat{SH}_x = \begin{bmatrix}
+        1 & a & 0 \\
+        0 & 1 & 0 \\
+        0 & 0 & 1
+    \end{bmatrix}$
+
+\shortdefinition[Rot. Mat 3D]
+$\mat{R}_{z}(\psi)$ (Yaw),
+$\mat{R}_y(\theta)$ (Pitch),
+$\mat{R}_x(\varphi)$ (Roll)\\
+{\scriptsize
+$\begin{bmatrix}
+        c(\psi) & -s(\psi) & 0 \\
+        s(\psi) & c(\psi)  & 0 \\
+        0       & 0        & 1
+    \end{bmatrix};
+    \begin{bmatrix}
+        c(\theta)  & 0 & s(\theta) \\
+        0          & 1 & 0         \\
+        -s(\theta) & 0 & c(\theta) \\
+    \end{bmatrix};
+    \begin{bmatrix}
+        1 & 0          & 0           \\
+        0 & c(\varphi) & -s(\varphi) \\
+        0 & s(\varphi) & c(\varphi)
+    \end{bmatrix}$
+}
