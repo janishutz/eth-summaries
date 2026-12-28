@@ -1,0 +1,92 @@
+\shortdefinition[Visible Light] In the $380nm$ to $750nm$ wavelength ($\lambda$) area, mixture of many wavelengths, Electromagnetic Radiation
+
+\shortdefinition[SPD] {\scriptsize spectral power distribution} $P(\lambda)$ is intensity at wavelength $\lambda$
+
+\shortdefinition[Vector Spaces] $\vec{n}_1, \vec{n}_2, \vec{n}_3$ orthonormal basis vectors: \\
+$\vec{x} = x_1 \vec{n}_1 + x_2 \vec{n}_2 + x_3 \vec{n}_3$. Coordinates are inner prods: \\
+$\vec{x} = (\vec{x} \cdot \vec{n}_1) \vec{n}_1 + (\vec{x} \cdot \vec{n}_2) \vec{n}_2 + (\vec{x} \cdot \vec{n}_3) \vec{n}_3$
+Projection into 2D: $\vec{x}^P = (\vec{x} \cdot \vec{n_1}) \vec{n}_1 + (\vec{x} \cdot \vec{n}_2) \vec{n}_2$
+For $\infty$ dim vec, 3D subspace proj with $\vec{x}^P(\lambda) = x_1 n_1(\lambda) + x_2 n_2(\lambda) + x_3 n_3(\lambda)$ with $\vec{x}^{\inf} = x(\lambda)$
+
+\shortremark[Human Eye] \bi{Iris} lets light into eye (contracts and dilates), hole in iris is \bi{pupil}, followed by \bi{lens} (to focus),
+\bi{retina} cells react to light, \bi{fovea} highest acuity area.
+
+\shortremark[Retina Cells] \bi{Cones}: Colour, high acuity, more light (primarily in fovea); \bi{Rods} intensity only, less light (prim. outside fovea).
+\begin{center}
+    \includegraphics[width=0.7\columnwidth]{assets/human-colour-sensitivity-chart.png}
+\end{center}
+
+\shortdefinition[CIE Primary System] Meas. human colour sensitivity, sources at $435.8$, $546.1$ and $700.0nm$,
+primary lights vector $\vec{c} = [R, G, B]^\top$, as mat mult: $\vec{c} = \mat{C} \vec{s}$,
+with $\vec{s} = [P(\lambda_1), P(\lambda_2), \ldots, P(\lambda_N)]^\top$ the SPD of the test light and
+$\mat{C} = \begin{bmatrix}
+        \overline{r}(\lambda_1) & \overline{r}(\lambda_2) & \dots & \overline{r}(\lambda_N) \\
+        \overline{g}(\lambda_1) & \overline{g}(\lambda_2) & \dots & \overline{g}(\lambda_N) \\
+        \overline{b}(\lambda_1) & \overline{b}(\lambda_2) & \dots & \overline{b}(\lambda_N)
+    \end{bmatrix}$
+\begin{center}
+    \includegraphics[width=0.6\columnwidth]{assets/cie-rgb-col-matching-func.png}
+\end{center}
+Negative values in chart are cols that can't be written as combination of RGB {\scriptsize (add red to reference light)}.
+
+\subsubsection{XYZ Color Space}
+$X = \int_{0}^{\infty} P(\lambda) v(\lambda) \dx \lambda$, with $v(\lambda)$ one of $\overline{x}, \overline{y}, \overline{z}$, see chart below
+\begin{center}
+    \includegraphics[width=0.6\columnwidth]{assets/cie-x-y-z-funcs.png}
+\end{center}
+From RGB space:
+$
+    \begin{bmatrix}
+        \overline{x}(\lambda) \\ \overline{y}(\lambda) \\ \overline{z}(\lambda)
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        2.36  & -0.515 & 0.005 \\
+        -0.89 & 1.426  & 0.014 \\
+        -0.46 & 0.088  & 1.009
+    \end{bmatrix}
+    \begin{bmatrix}
+        \overline{r}(\lambda) \\ \overline{g}(\lambda) \\ \overline{b}(\lambda)
+    \end{bmatrix}
+$
+
+\subsubsection{Chromaticity Chart}
+$xyY$ col space, $(x, y)$ \bi{Chromaticity} (color): \\
+$x = \frac{X}{X + Y + Z}$ and $y = \frac{Y}{X + Y + Z}$; $Y$ brightness.
+\begin{center}
+    \includegraphics[width=0.45\columnwidth]{assets/cie-chromaticity-chart.png}
+\end{center}
+Nice features: White point, dominant wavelength, inverse colour, non-spectral purples.
+
+Other col spaces: $CMY$ is simply $\vec{1} - \vec{c}_{\text{RGB}}$;\\
+$
+    \begin{bmatrix}
+        Y \\ I \\ Q
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        0.299 & 0.587  & 0.114  \\
+        0.596 & -0.275 & -0.321 \\
+        0.212 & -0.523 & 0.311
+    \end{bmatrix}
+    \begin{bmatrix}
+        R \\ G \\ B
+    \end{bmatrix}
+$;
+$HSL$ and $HSV$:
+\begin{algorithm}
+    \caption{Conversion Procedure RGB to HSV}
+    \begin{algorithmic}[1]
+        \State $\min \gets \min(R, G, B)$
+        \State $\max \gets \max(R, G, B)$
+        \State $V \gets \max$
+        \If{$\max \neq 0$}
+            \State $S \gets (\max - \min) \div \max$
+        \Else
+            \State $S \gets 0$
+        \EndIf
+        \State $H \gets \text{Hue}(V, S, R, G, B)$ \Comment{procedural comp}
+    \end{algorithmic}
+\end{algorithm}
+
+In OpenGL: \verb|gl_FragColor| is \verb|vec4| of rgba.
