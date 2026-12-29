@@ -34,3 +34,66 @@ $\begin{bmatrix}
         0 & s(\varphi) & c(\varphi)
     \end{bmatrix}$
 }
+
+\shortdefinition[Shearing] parallel to principal planes ($xy$, $xz$ and $yz$ planes) \\
+{\scriptsize
+$
+    \mat{SH}_{xy} = \begin{bmatrix}
+        1 & 0 & sh_x \\
+        0 & 1 & sh_y \\
+        0 & 0 & 1
+    \end{bmatrix};
+    \mat{SH}_{xz} = \begin{bmatrix}
+        1 & sh_x & 0 \\
+        0 & 1    & 0 \\
+        0 & sh_z & 1
+    \end{bmatrix};
+    \mat{SH}_{yz} = \begin{bmatrix}
+        1    & 0 & 0 \\
+        sh_y & 1 & 0 \\
+        sh_z & 0 & 1
+    \end{bmatrix}
+$
+}
+
+\shortdefinition[Coordinate System] $\vec{p} = p_x \vec{x} + p_y \vec{y} + p_z \vec{z}$
+
+\shortremark[Change of Coord System] Simple transformation, 4D vec for $\vec{p}$ (last coord $1$)
+
+\shortdefinition[Normal to plane] $Ax + By + Cz + D = 0$ for $p = (x, y, z, 1)$ and $\vec{n} = (A, B, C, D)$
+
+\shortremark[Projection] Perspective: towards point; Parallel: As name implies. Parallel looks skewed to humans.
+
+    {\scriptsize
+        $\mat{M}_{per} = \begin{bmatrix}
+                1 & 0 & 0        & 0 \\
+                0 & 1 & 0        & 0 \\
+                0 & 0 & 1        & 0 \\
+                0 & 0 & 1 \div d & 1
+            \end{bmatrix}$;
+        $\mat{M}_{ort} = \begin{bmatrix}
+                1 & 0 & 0 & 0 \\
+                0 & 1 & 0 & 0 \\
+                0 & 0 & 0 & 0 \\
+                0 & 0 & 0 & 1
+            \end{bmatrix}$;
+    }
+    {\scriptsize
+        $\mat{M}_{per} p = \begin{bmatrix}
+                \frac{x}{z \div d} \\ \frac{y}{z \div d} \\ d
+            \end{bmatrix}$
+    }
+with $d$ the distance of the new point to vanishing point.
+
+\shortremark[Transformation types]
+\bi{Linear}: Rotation, Scaling, Shear; \bi{Rigid}: Rotation, Translation; \bi{Affine}: All linear and rigid, \bi{Projective}: All affine plus Perspective and Parallel
+
+\subsubsection{In OpenGL}
+\begin{enumerate}
+    \item ModelView Transform: Model to world coords, then to camera
+    \item Projection: Parallel (via \verb|glOrtho|) or perspective\\
+          (via \verb|glFrustum|), both taking the following arguments:\\
+          \verb|left|, \verb|right|, \verb|bottom|, \verb|top|, \verb|near| and \verb|far|
+    \item Perspective Division
+    \item Viewport Transform
+\end{enumerate}
