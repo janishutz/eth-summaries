@@ -62,7 +62,7 @@ $
 
 \shortdefinition[Normal to plane] $Ax + By + Cz + D = 0$ for $p = (x, y, z, 1)$ and $\vec{n} = (A, B, C, D)$
 
-\shortremark[Projection] Perspective: towards point; Parallel: As name implies. Parallel looks skewed to humans.
+\shortremark[Projection] Perspective: towards point;\\ Parallel: As name implies. Parallel looks skewed to humans.
 
     {\scriptsize
         $\mat{M}_{per} = \begin{bmatrix}
@@ -94,6 +94,28 @@ with $d$ the distance of the new point to vanishing point.
     \item Projection: Parallel (via \verb|glOrtho|) or perspective\\
           (via \verb|glFrustum|), both taking the following arguments:\\
           \verb|left|, \verb|right|, \verb|bottom|, \verb|top|, \verb|near| and \verb|far|
-    \item Perspective Division
-    \item Viewport Transform
+    \item Perspective Division: $
+              \begin{bmatrix}
+                  d_x \\ d_y \\ d_z
+              \end{bmatrix}
+              =
+              \begin{bmatrix}
+                  c'_x \div -c_z \\
+                  c'_y \div -c_z \\
+                  c'_z \div -c_z
+              \end{bmatrix}
+          $ for $\begin{bmatrix}
+                  c'_x \\ c'_y \\ c'_z \\ -c_z
+              \end{bmatrix}$, where $d_z$ is used for depth tests, and $d_x$ and $d_y$ determine device coordinates
+    \item Viewport Transform via \texttt{glViewport($o_x$, $o_y$, $w$, $h$)} and\\ \verb|glDepthRange(n, f)|, for $o_x$ and $o_y$ the origin, $h$ and $w$ the screen dims and
+          $\begin{bmatrix}
+                  x \\ y \\ z
+              \end{bmatrix}
+              =
+              \begin{bmatrix}
+                  \frac{w}{2} d_x + (o_x + \frac{w}{2}) \\
+                  \frac{h}{2} d_y + (o_y + \frac{h}{2}) \\
+                  \frac{f - n}{2} d_z + \frac{f + n}{2}
+              \end{bmatrix}
+          $
 \end{enumerate}
