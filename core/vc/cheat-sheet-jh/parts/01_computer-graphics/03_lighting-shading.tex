@@ -1,0 +1,113 @@
+\shortdefinition[Solid Angle] $\Omega = \frac{A}{r^2}$, sphere: $4\pi$ steradians
+
+\shortdefinition[Direction] Characterized by $(\vec{\omega} = (\theta, \varphi))$ (on unit circle)
+with $\theta$ the angle from $z$ axis (zenith) and $\varphi$ from $x$ axis on $xy$ plane (azimuth).
+To comp latitude: $\frac{180}{\pi} \left( \frac{\pi}{2} - \theta \right)$; longitude: $\frac{90}{\pi} \varphi$
+
+\shortdefinition[Differential Solid Angle] $\dx A = (r \dx \theta) (r \sin(\theta) \dx \varphi)$, $\dx \vec{\omega} = \frac{\dx A}{r^2} = \sin(\theta) \dx \theta \dx \varphi$,
+where $\dx \vec{\omega}$ is the patch on the surface of the sphere.
+$\Omega = \int_{S^2} \dx \vec{\omega} = \int_{0}^{2\pi} \int_{0}^{\pi} \sin(\theta) \dx \theta \dx \varphi = 4\pi$
+
+\shortdefinition[Photon Energy] $E_{phot.} = \frac{hc}{\lambda}$, with $h \approx 6.63 \cdot 10^{-34} \frac{m^2 \cdot kg}{s}$ (Planck's Constant) and $c = 299,792,458 \frac{m}{s}$,
+$[E] = J = \frac{kg \cdot m^2}{s^2}$
+
+\shortdefinition[Quantities]
+\begin{itemize}
+    \item flux $\Phi$, $[\Phi(A)] = \frac{J}{s} = W$ (total energy per time unit)
+    \item irradiance $E(\vec{x}) = \frac{\dx \Phi(A)}{\dx A(\vec{x})}$, $[E(\vec{x})] = \frac{W}{m^2}$ (flux entering surface)
+    \item radiosity $B(\vec{x}) = \frac{\dx \Phi(A)}{\dx A(\vec{x})}$, $[B(\vec{x})] = \frac{W}{m^2}$ (flux leaving surface)
+    \item intensity $I(\vec{\omega}) = \frac{\dx \Phi}{\dx \vec{\omega}}$, $[I(\vec{\omega})] = \frac{W}{sr}$ with $\vec{\Phi} = \int_{S^2} I(\vec{\omega}) \dx \vec{\omega}$.
+          Example: $\vec{\Phi} = 4\pi I$ (isotropic point source)
+    \item radiance $L(\vec{x}, \vec{\omega}) = \frac{\dx I(\vec{\omega})}{\dx A(\vec{x})} = \frac{\dx^2 \Phi(A)}{\dx \vec{\omega} \dx A(\vec{x}) \cos(\theta)}$.
+          $[L(\vec{x}, \vec{\omega})] = \frac{W}{m^2 sr}$ (intensity per unit area = flux dens. per unit solid angle, per perp. unit area).
+          Fundamental for RT, const along ray
+\end{itemize}
+Where the irradiance and radiosity are the area density of flux.
+Can be expressed in terms of radiance (int. over heimsphere). Irradiance:
+\[
+    E(\vec{x}) = \int_{H^2} L(\vec{x}, \vec{\omega}) \cos(\theta) \dx \vec{\omega}
+\]
+Flux:
+\[
+    \Phi(A) = \int_{A} \int_{H^2} L(\vec{x}, \vec{\omega})
+\]
+
+\shortdefinition[Lambert's Cosine Law]
+\begin{center}
+    \includegraphics[width=0.8\columnwidth]{assets/lamberts-cosine-law.png}
+\end{center}
+
+\subsubsection{Reflection Models}
+\shortdefinition[BRDF] {\scriptsize Bidir. Reflectance Dist. Func.} $[f_r(\ldots)] = \frac{1}{sr}$
+\[
+    f_r(\vec{x}, \vec{\omega}_i, \vec{\omega}_r) = \frac{\dx L_r(\vec{x}, \vec{\omega}_r)}{L_i(\vec{x}, \vec{\omega}_i) \cos(\theta_i) \dx \vec{\omega}_i}
+\]
+\begin{center}
+    \includegraphics[width=0.4\columnwidth]{assets/brdf.png}
+\end{center}
+
+\shortdefinition[Reflection Equation] Describes \textit{local illumination model}
+\[
+    \int_{H^2} f_r(\vec{x}, \vec{\omega}_i, \vec{\omega_r}) L_i(\vec{x}, \vec{\omega}_i) \cos(\theta_i) \dx \vec{\omega}_i
+    = L_r(\vec{x}, \vec{\omega}_r)
+\]
+
+\begin{center}
+    \includegraphics[width=0.8\columnwidth]{assets/simpler-reflections.png}
+\end{center}
+
+\shortdefinition[Diffuse Reflection] $L_r(\vec{x}) = f_r(E_i(\vec{x}))$ (too expensive), $I = I_p k_d (\vec{L} \cdot \vec{N})$, with $\vec{L}$ light direction and $\vec{N}$ normal.
+
+\shortdefinition[Ambient Light] Scattered by env, all dirs, reflection intensity: $I = I_a k_a$ ($I_a$ light source intensity, $k_a$ material param)
+
+\shortdefinition[Attenuation] $f_{att} = \frac{1}{d^2_L}$,
+simple illumination: $I = I_a k_a + f_{att} I_p k_d(\vec{N} \cdot \vec{L})$,
+in OpenGL: $f_{att} = \min \left( \frac{1}{c_1 + c_2 d_L + c_3 d_L^2}, 1 \right)$,
+
+\shortdefinition[Specular Reflection] $\vec{R} = 2\vec{N}(\vec{N} \cdot \vec{L}) - \vec{L}$, $\cos(\alpha) = \vec{R} \cdot \vec{V}$,
+with $\alpha$ viewing angle, $\vec{V}$ viewing vec (emanating from centre), $\vec{L}$ light vec and $\vec{R}$ reflection.
+
+\begin{center}
+    \includegraphics[width=0.8\columnwidth]{assets/ambient-defuse-specular.png}
+\end{center}
+
+\shortdefinition[Phong illumination] $I_\lambda = I_{a_\lambda} k_a O_{d_\lambda} + f_{att} I_{p_\lambda} (k_d O_{d_\lambda} (\vec{N} \cdot \vec{L}) + k_s(\vec{R} \cdot \vec{V})^n)$,
+where all the $k$s and the $n$ are material dependent consts.
+To speed up, we can use a half-way vec instead of normal, $\vec{H} = \frac{\vec{L} + \vec{V}}{||\vec{L} + \vec{V}||}$.
+For multiple light sources, sum up part after plus (all except consts, $\vec{N}$ and $\vec{V}$ change)
+
+
+\subsubsection{Shading}
+\begin{itemize}
+    \item Flat shading: single col per polygon / primitive
+    \item Gouraud Shading: Per vertex, interpolate colours
+    \item Phong Shading: per pixel, interpolate normals
+\end{itemize}
+
+\shortdefinition[Linear interpolation] $I(t) = (1 - t) I_{start} + t I_{end}$, $t \in [0, 1]$
+
+\shortdefinition[Gouraud Shading]
+\bi{(1)} calc face normals; \bi{(2)} Calculate vertex normals by averaging; \bi{(3)} eval illum. model for each vert; \bi{(4)} project polygon on screen;
+\bi{(5)} Interpolate vertex cols linearly, along edges, then along scan line;
+{\color{red} Perspective distortion, orientation dependence, shared verts (such as a centre vertex); quality deps size of primitives}
+
+\shortdefinition[Phong Shading] Barycentric interpolation of normals:\\
+$\vec{n}_{\vec{x}} = \sum_{i = 1}^{N} \lambda_i \vec{n}_i$ with $\vec{n}_{\vec{x}}$ being the normal of the point to be shaded and $\lambda_i$
+is the area of the opposite area divided by total adjacent area;
+{\color{red} Normal not defined / not representative}. Phong shading is ``shinier'' than Gouraud
+
+
+\subsubsection{Transparency}
+\shortdefinition[Alpha Blending] Issue: rendering order.
+\[
+    I_\lambda = \sum_{i = 1}^{N} I_{\lambda_i} \alpha_i \cdot \prod_{b = 1}^{i - 1} (1 - \alpha_b)
+\]
+
+Not a solution: back-to-front rendering. Why? Transparent object partially behind opaque object
+
+Solution: Depth Peeling (multiple passes, each rendering next closest fragment)
+
+\shortdefinition[Microfacet models] Cook-Torrance
+$f_r(\vec{l}, \vec{v}) = \frac{D(\vec{h}) F(\vec{v}, \vec{h}) G(\vec{l}, \vec{v})}{4 (\vec{n} \cdot \vec{l}) (\vec{n} \cdot \vec{v})}$,
+with $D$ count of microfacets facing half vector $\vec{h}$, set by roughness; $F$ fresnel term (more reflection at grazing angles).
+Increase in roughness: less mirror-y
