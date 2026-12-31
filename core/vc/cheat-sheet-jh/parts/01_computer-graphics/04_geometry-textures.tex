@@ -1,0 +1,69 @@
+Polygon meshes show boundaries, geometry and connectivity of objects, render fast on GPU.
+
+\shortdefinition[Polygon] vert. $v_0, \ldots, v_{n - 1}$,
+planar and not self-intersecting,
+edges $\{ (v_0, v_1), \ldots, (v_{n - 2}, v_{n - 1}) \}$
+
+\shortdefinition[Polygon Mesh] set of connected polygons $M = \langle V, E, F \rangle$, with $F$ faces and $V, E$ as usual. Every edge belongs to at least one polygon.
+Intersection of two polygons is either empty, vertex or edge
+
+\shortdefinition[Boundary] Set of all edges only belonging to one polygon
+
+\shortdefinition[Manifold Mesh] Not allowed: single point or single line connections between polygons
+
+\subsubsection{Mesh Data Structures}
+Need to support rendering, geometry queries and modifications.
+
+\shortexample[Triangle List] STL files; Store coords of triangle vertices, no connectivity, simple, redundant
+
+\shortexample[Indexed Face Set] OBJ, OFF, WRL files; No redundancy, stores connectivity, but costly geometry queries and mesh modifications
+(store vertices and triangles separately, triangles from indices in vertex list)
+
+
+\subsubsection{Textures}
+Texture mapping issues: mapping to geometry, anti-aliasing, filtering, level of detail
+
+To map successfully, need parametrization (to map $\R^2$ to $\R^3$)
+
+\shortexample[Sphere] $\begin{bmatrix}
+        u \\v
+    \end{bmatrix} \mapsto \begin{bmatrix}
+        \sin(u) \sin(v) \\
+        \cos(v)         \\
+        \cos(u) \sin(u)
+    \end{bmatrix}$
+
+We ideally want low distortion, a bijective mapping, efficiency.
+
+Common issues: Finding cuts, texture atlases.
+
+In \texttt{OBJ} files, the following data can be found:
+\begin{itemize}
+    \item Lines starting \texttt{v} are vertex positions
+    \item Lines starting \texttt{vt} are texture coordinates
+    \item Lines starting \texttt{vn} are normals
+    \item Lines starting \texttt{f} are faces (triangles).\\
+          Format: \texttt{coordNr/texNr/normalNr}
+\end{itemize}
+
+Load and bind texture in WebGL
+\begin{minted}[autogobble,breaklines]{typescript}
+    const texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    const image = new Image();
+    image.onload = () => {
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.texImage2D( gl.TEXTURE_2D, level, internalFormat, srcFormat, srcType, image);
+        gl.generateMipmap(gl.TEXTURE_2D)
+    };
+\end{minted}
+
+Fragment Shader: Texture lookup
+\begin{minted}[autogobble,breaklines]{glsl}
+    uniform sampler2D texWood;
+    varying vec2 texCoords;     // [u, v]
+    void main(void) {
+        gl_FragColor = texture2D(texWood, 
+        texCoords);
+    }
+\end{minted}
