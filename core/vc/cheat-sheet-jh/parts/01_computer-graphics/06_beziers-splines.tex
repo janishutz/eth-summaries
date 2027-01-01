@@ -1,0 +1,23 @@
+\shortdefinition[Curve] $\vec{x}(u) = [x(u), y(u), z(u)]^\top$
+
+\shortdefinition[Surface] $\vec{x}(u, v) = [x(u, v), y(u, v), z(u, v)]^\top$
+
+\shortdefinition[Bézier Curves] $\vec{x}(t) = \vec{b}_0 B_0^n(t) + \ldots + \vec{b}_n \vec{B}^n_n(t)$,
+with $B_i^n = {n \choose i} t^i (1 - t)^{n - i}$ a Bernstein pol of deg $n$, for $i < 0, i > n$, $B_i^n(t) \equiv 0$
+
+Binomial Coeffs: ${n \choose i} = \begin{cases}
+        \frac{n!}{i!(n - i)!}, & 0 \leq i \leq n \\
+        0,                     & \text{else}
+    \end{cases}$
+
+\shortdefinition[deCasteljau Algorithm]
+% TODO: deCaseljau Algorithm
+
+
+\shortdefinition[B-Spline] $\vec{s}(u) = \sum_{i = 0}^{k} \vec{d}_i N_i^n(u)$ with $\vec{d}_i$ the coeff of basis func (de Boor points) and
+$N_i^n(u) = (u - u_i) \frac{N^{n - 1}_i(u)}{u_{i + n} - u_i} + (u_{i + n + 1} - u) \frac{N_{i + 1}^{n - 1}(u)}{u_{i + n + 1} - u_{i + 1}}$ with $N_i^0(u) = \begin{cases}
+        1, & u \in [u_i, u_{i + 1}] \\
+        0, & \text{else}
+    \end{cases}$
+
+Properties: $\sum_{i} N_i^n(u) \equiv 1$; $N_i^n(u) \geq 0$; $N_i^n(u) = 0 \forall u \notin [u_i, u_{i + n + 1}]$; $N_i^n$ is $(n - 1)$ times cont. diff.

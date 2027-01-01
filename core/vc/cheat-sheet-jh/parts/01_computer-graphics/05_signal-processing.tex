@@ -1,0 +1,39 @@
+Images are \textit{continuous} 2D functions, have discrete samples $(x, y)$ (pixels), sampling rate determines \textit{resolution} of img.
+
+\shortdefinition[False Contours] Too low quant, col val wrong on reconstr
+
+\shortdefinition[Aliasing] Too low sampling rate (below Nyquist Freq), detail lost due to additional freq component in reconstructed signal.
+
+\shortdefinition[Nyquist-Shannon] 2D: $f_{s, x} > 2u_{\max}$, $f_{s, y} > 2v_{\max}$, with $u_{\max}$ and $v_{\max}$ from Fourier analysis.
+Also see Section~\ref{sec:digital-image}
+
+\shortremark[Fourier] See Section~\ref{sec:fourier}
+
+\shortremark[Avoiding Aliasing] Apply Low-Pass filter before sampling\\ (= smoothing) at higher sampling rate.
+
+Mathematical representation of sampling
+(convolution, see \ref{sec:filtering-convolution}), $\delta$ Dirac-Delta (see $\ref{sec:fourier}$):
+$\int_{-\8}^{\8} f(\alpha) \delta(x - \alpha) \dx \alpha = (f \star \delta)(x)$
+
+\shortremark[Bandlimiting] Restricts amplitude beyond cut-off freq to zero
+
+\shortdefinition[FIR vs IIR filter] \bi{FIR}: Finite support, stable, high complexity; \bi{IIR}: Infinite support, unstable, low complexity
+
+\shortremark[Linear Sep] Separate 2D filter into 2 1D filters is cheaper. 2D Gaussian filter is separable
+
+\shortremark[Anti-Aliasing Filt] \bi{Sinc} (2D)
+$S_{\omega_c} \frac{\omega_c \sin c\left( \frac{\omega_c x}{\pi} \right) }{\pi} \times \frac{\omega_c \sin c\left( \frac{\omega_c y}{\pi} \right) }{\pi}$
+Ideal low pass filter (IIR filter); \bi{B-Spline} (of deg $n$) $\beta^n = \beta^0 \star \ldots \star \beta^0$ ($n + 1$ terms) with $\beta^0 = \begin{cases}
+    1, & x \in [t_i, t_{i + 1}] \\
+    0, & \text{otherwise}
+\end{cases}$
+where $t_0, \ldots, t_m$ are B-Spline knots.
+Locally Adaptive Smoothing, adapt size of kernel to signal characteristics.
+
+For perspective projection, lin. variation in world coords: \textit{non-linear} variation in screen coords.
+Optimal resampling filter is \textit{spatially variant}
+
+\shortremark[Texture Aliasing] \bi{Magnification} (pixel in texture maps to area larger than pixel) causes jaggies, use bilinear interpolation.
+\bi{Minification} (opposite) Moiré patterns (warping / morphing of patterns), use mipmapping (storing textures at multiple res)
+
+\shortremark[Geometry Aliasing] At edge of polygons, solution: Supersampling (produce \textit{multiple} col samples per pixel. Final col averaged from samples)

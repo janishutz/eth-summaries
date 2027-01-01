@@ -1,3 +1,4 @@
+\label{sec:filtering-convolution}
 \shortdefinition[Moving Average] New image $G$ where $G[x, y]$ is average of surrounding pixels and $F[x, y]$
 
 \shortdefinition[Linear Shift-Invariant Filter.] New pixels lin. comb. of neighbours, \textit{shift-invariant} = doing same for all pixels.
@@ -13,7 +14,10 @@ $N(x, y)$ neighbourhood function for pixel $(x, y)$. Shift-Invariant if $K$ does
 \shortdefinition[Correlation] $\displaystyle I'(x, y) = \sum_{j = -k}^{k} \sum_{i = -k}^{k} K(i, j) I(x + i, y + j)$
 
 \shortdefinition[Conv.] $\displaystyle I'(x, y) = \sum_{j = -k}^{k} \sum_{i = -k}^{k} K(-i, -j) I(x + i, y + j)$
-Gen.: $g(x) = (f * h)(x) = \int_{-\8}^{\8} f(\tau)h(x - \tau) \dx \tau$, $h(\tau)$ kernel
+\bi{Cont}: $g(x) = (f * h)(x) = \int_{-\8}^{\8} f(\tau)h(x - \tau) \dx \tau$, $h(\tau)$ kernel
+
+\bi{2D}: $f(x, y) \star g(x, y) = \int_{-\8}^{\8} \int_{-\8}^{\8} f(\alpha, \beta) g(x - \alpha, y - \beta) \dx \alpha \dx \beta$
+\bi{Disc.}: $\sum_{m = 0}^{M - 1} \sum_{n = 1}^{N - 1} f(m, n) g(x - m, y - n)$
 
 \shortremark If $K(i, j) = K(-i, -j)$, then Convolution = Corr.
 
@@ -22,7 +26,7 @@ associative: $(f * g) * h = f * (g * h)$; Diff: $\diff{x} (f * h)(x) = f * h'$
 
 % TODO: Consider what examples to put here for linear filters
 
-\shortremark At edge of image, extrapolate, options: clip filter (black), wrap around, copy edge, reflect across edge
+\shortremark At edge of img, extrapolate, options: clip filter (black), wrap around, copy edge, reflect across edge
 
 \shortdefinition[Gaussian Kernel] $G_\sigma = \frac{1}{2 \pi \sigma^2}e^{\frac{x^2 + y^2}{2\sigma^2}}$.
 The smooting amount depends on $\sigma$ and window size.
