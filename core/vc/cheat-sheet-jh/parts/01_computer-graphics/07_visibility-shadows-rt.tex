@@ -1,0 +1,72 @@
+\subsubsection{Visibility}
+\shortdefinition[Painter's Algorithm] Render furthest to nearest. {\color{red} Cyclic Overlaps, Intersections}
+
+\shortdefinition[Z-Buffering] Initialize all $z$ values to $\infty$, then, for each polygon, if $z$ value of pixel for poly is smaller than stored $z$, replace stored $z$.
+{\color{red} limited res, res non-linear, set near-plane far from camera}
+
+
+\subsubsection{Shadows}
+Important for depth cues, scene lighting and realism.
+
+\shortremark[Planar] Draw projection of object on ground
+
+\shortremark[Projective Texture] Separate obstacle and receiver, compute b/w img of obstacle from light, use image as projective texture.
+    {\color{red} Specify obstacle \& receiver; No self-shadows}
+
+\shortdefinition[Shadow Map] Pre-Computed depths from light and camera separately. To compute:
+Compute p in world coords; project onto light plane; compare $d(\vec{x}_l)$ and $z_L$; if $d(\vec{x}_L) < z_L$, then $\vec{x}$ is in shadow
+
+\begin{center}
+    \includegraphics[width=0.4\columnwidth]{assets/shadow-map.png}
+\end{center}
+
+To avoid self-shadowing, for a visible point $d(\vec{x}_L) + bias < z_L$ (add bias). Choosing bias is tricky. Not enough bias causes banding, too much offsets shadow
+
+To increase FoV of map, can use cubical shadow maps or spot lights. Another issue is aliasing, caused by undersampling the map.
+
+Filtering should be done after results of test, take weighted average, bigger filter produces fake soft shadows
+
+\shortdefinition[Shadow Volume] Represent volume of space in shadow\\ (if polygon inside volume, it's in shadow, like clipping)
+Algorithm: Shoot ray from eye; In/decrement counter when boundary of volume is intersected. If counter $> 0$, primitive is in shadow.\\
+Runs in $\tco{\#polygons \times \#lights}$.
+
+Optimizations: silhouette edges only (where back- and front-facing polygons meet).
+    {\color{red} More geometry, expensive rasterizing long skinny triangles, objects must be watertight for silhouette optim,
+        rasterization of polygons sharing edge must not overlap \& not have gap}
+
+
+\subsubsection{Ray Tracing}
+Sends rays into scene to determine colour. Modern techniques reverse the order (shooting out of scene, because more efficient).
+
+The basic pipeline works by generating ray, intersecting it, applying shading and repeating that.
+
+\shortdefinition[Ray] $\vec{r}(t) = \vec{o} + t \vec{d}$ (simple line equation)
+
+
+\bi{Intersections}
+
+Sphere: $||\vec{o} + t\vec{d} - \vec{c}||^2 - r^2 = 0$, $\vec{c}$ centre and $r$ radius, then solve for $t$
+
+Triangle: Via barycentric coords $\vec{x} = s_1 \vec{p}_1 + s_2 \vec{p}_2 + s_3 \vec{p}_3$, $t = -\frac{(\vec{o} - \vec{p}_1) \cdot \vec{n}}{\vec{d} \cdot \vec{n}}$
+with $\vec{n} = (\vec{p}_2 - \vec{p}_1) \cdot (\vec{p}_3 - \vec{p}_1)$.
+Then compute $s_i$ and test $s_1 + s_2 + s_3 = 1$ with $0 \leq s_i \leq 1$
+
+\bi{Shading}
+happens via ``shadow rays'' cast from an intersection towards each light source.
+
+\shortdefinition[Refraction] Ray refraction defined by material.
+
+\shortremark[Soft Shadows] can be obtained by casting multiple shadow rays to sample area light source
+
+\shortdefinition[Motion Blur] Sample objects and intersect in time, can also do \bi{Depth of Field}
+
+This all is very expensive, $\tco{\#rays \times \#objects}$, for 50k trees with 1M polygons, i.e. 50B polygons total takes $594$ years to compute (on some device).
+A possible solution is fewer intersections via uniform grids and space partitioning trees (300M times speedup).
+
+\shortdefinition[Uniform Grids] Preprocessing (compute bounding box, set grid resolution, rasterize objects, store references to obj)
+For \bi{traversal}, incrementally rasterize ray, stop when intersection happens
+
+Final discussed option: Space partitioning trees
+\begin{center}
+    \includegraphics[width=0.8\columnwidth]{assets/space-partitioning-trees.png}
+\end{center}
