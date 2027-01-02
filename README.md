@@ -68,7 +68,7 @@ NOTE: I most likely won't finish the summary and instead focus on the cheat shee
 
 #### Visual Computing
 There won't be a summary for this subject, only a Cheat-Sheet. Provided script is good.
-- [Cheat-Sheet (EN)](./core/vc/cheat-sheet-jh/vc-cheat-sheet.pdf) Author: Janis Hutz
+- [Cheat-Sheet (EN)](./core/vc/vc-cheat-sheet.pdf) Author: Janis Hutz
 
 #### Human Computer Interaction
 - [Summary (EN)](./core/hci/hci-summary.pdf) Author: Janis Hutz
